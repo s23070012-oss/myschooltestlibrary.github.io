@@ -1,21 +1,3 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>私人溫習空間</title>
-  <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; background: #f4f4f9; }
-    #login-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; margin-top: 80px; }
-    input { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; width: 70%; }
-    button { padding: 10px 20px; font-size: 16px; background: #0066cc; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
-    #study-content { display: none; } /* 預設隱藏筆記內容 */
-    .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; cursor: pointer; }
-    .answer { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; color: #0066cc; font-weight: bold; }
-  </style>
-</head>
-<body>
-
   <!-- 密碼輸入畫面 -->
   <div id="login-box">
     <h2>🔒 請輸入溫習密碼</h2>
@@ -52,7 +34,1807 @@
       const ans = card.querySelector('.answer');
       ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
     }
-  </script>
+ <!DOCTYPE html>
+<html lang="zh-HK" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功課 AI 溫習（S4A-3 張浩霖）— HKDSE 物理科 CH08 平面上的力與力矩</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-nav {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .bento-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-3px);
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #6366f1;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 6px rgba(99, 102, 241, 0.5);
+            border: 2px solid #ffffff;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .dark input[type=range]::-webkit-slider-runnable-track {
+            background: #334155;
+        }
+        .katex { font-size: 1.05em; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Sticky Glassmorphism Top Navigation -->
+    <nav class="sticky top-0 z-50 glass-nav bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Title -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('lobby')">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-extrabold shadow-md shadow-indigo-500/25">
+                        Φ
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm sm:text-base tracking-tight leading-none">功課 AI 溫習</div>
+                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">S4A-3 張浩霖 · HKDSE 物理</div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs (Desktop & Tablet) -->
+                <div class="hidden md:flex items-center space-x-1 bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                    <button onclick="switchView('lobby')" data-nav="lobby" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">
+                        🏠 主大廳
+                    </button>
+                    <button onclick="switchView('quiz')" data-nav="quiz" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                        🎯 10題測驗
+                    </button>
+                    <button onclick="switchView('notes')" data-nav="notes" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                        📘 圖解筆記
+                    </button>
+                    <button onclick="switchView('lq')" data-nav="lq" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                        ✍️ 20題短答
+                    </button>
+                    <button onclick="switchView('mistakes')" data-nav="mistakes" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+                        📕 錯題本
+                        <span id="nav-mistake-badge" class="px-1.5 py-0.2 text-[11px] rounded-full bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400 font-mono font-bold">0</span>
+                    </button>
+                </div>
+
+                <!-- Right Controls: Theme Toggle -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition border border-slate-200/70 dark:border-slate-700/70">
+                        <span id="theme-icon" class="text-base leading-none">🌙</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Bottom/Secondary Nav Strip -->
+            <div class="flex md:hidden items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 no-scrollbar">
+                <button onclick="switchView('lobby')" data-nav="lobby" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">🏠 主大廳</button>
+                <button onclick="switchView('quiz')" data-nav="quiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300">🎯 10題測驗</button>
+                <button onclick="switchView('notes')" data-nav="notes" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300">📘 圖解筆記</button>
+                <button onclick="switchView('lq')" data-nav="lq" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300">✍️ 20題短答</button>
+                <button onclick="switchView('mistakes')" data-nav="mistakes" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300">📕 錯題本 (<span id="nav-mistake-badge-mobile">0</span>)</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- =========================================================
+             VIEW 1: ULTRA-SLEEK MAIN LOBBY (Bento Grid + Mini-Lab)
+        ========================================================== -->
+        <section id="view-lobby" class="tab-panel active space-y-8">
+            
+            <!-- Hero Banner with Interactive Physics Mini-Lab -->
+            <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none p-6 sm:p-8 lg:p-10">
+                <!-- Ambient Decorative Gradient Blobs -->
+                <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-violet-500/10 dark:bg-violet-500/15 blur-3xl"></div>
+
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Copy & CTAs -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-bold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                            HKDSE 物理科 · CH08 平面上的力與力矩 · AI 個人化診斷
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            你好，張浩霖 (S4A-3) 👋
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                            針對你過往功課的失分盲點度身訂造，結合動態物理模擬、針對性選擇題測驗與圖解筆記，助你全面攻克力學難關！
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <button onclick="startQuizFromLobby()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/30 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+                                🚀 開始 10 題針對性測驗
+                            </button>
+                            <button onclick="switchView('notes')" class="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base border border-slate-200/80 dark:border-slate-700 transition cursor-pointer">
+                                📘 瀏覽圖解溫習筆記
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Live Physics Mini-Lab Widget -->
+                    <div class="lg:col-span-5 bg-slate-50/90 dark:bg-slate-950/90 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-inner">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                                ⚡ 互動斜面實驗室 (勻速上拉)
+                            </span>
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-800">
+                                m=2 kg · f=4 N · g=10 m s⁻²
+                            </span>
+                        </div>
+
+                        <!-- Live SVG Canvas -->
+                        <div class="w-full bg-white dark:bg-slate-900 rounded-xl border border-slate-200/70 dark:border-slate-800 overflow-hidden">
+                            <svg id="minilab-svg" viewBox="0 0 360 220" class="w-full h-auto block">
+                                <defs>
+                                    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+                                    </marker>
+                                    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+                                    </marker>
+                                    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                                    </marker>
+                                    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+                                    </marker>
+                                </defs>
+                                <!-- Ground Base -->
+                                <line x1="30" y1="190" x2="330" y2="190" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Dynamic Incline Group -->
+                                <polygon id="lab-wedge" points="45,190 305,190 305,80" fill="rgba(99, 102, 241, 0.12)" stroke="#6366f1" stroke-width="2" stroke-linejoin="round"/>
+                                <!-- Angle Arc & Text -->
+                                <path id="lab-arc" d="M 85 190 A 40 40 0 0 0 80 175" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+                                <text id="lab-angle-label" x="92" y="183" font-size="11" font-weight="bold" fill="#6366f1" font-family="JetBrains Mono">30°</text>
+                                
+                                <!-- Rotated Block & Parallel/Perpendicular Vectors -->
+                                <g id="lab-block-group" transform="translate(175, 135) rotate(-23)">
+                                    <!-- Block -->
+                                    <rect x="-22" y="-26" width="44" height="26" rx="4" fill="#4f46e5" stroke="#312e81" stroke-width="1.5"/>
+                                    <text x="0" y="-10" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">2 kg</text>
+                                    <!-- Normal Force R (Upward perpendicular) -->
+                                    <line id="vec-r" x1="0" y1="-26" x2="0" y2="-75" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+                                    <text id="lbl-r" x="6" y="-68" font-size="10" font-weight="bold" fill="#3b82f6">R</text>
+                                    <!-- Tension T (Upward parallel) -->
+                                    <line id="vec-t" x1="22" y1="-13" x2="78" y2="-13" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+                                    <text id="lbl-t" x="72" y="-20" font-size="10" font-weight="bold" fill="#10b981">T</text>
+                                    <!-- Friction f (Downward parallel) -->
+                                    <line id="vec-f" x1="-22" y1="-4" x2="-58" y2="-4" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+                                    <text id="lbl-f" x="-62" y="-10" font-size="10" font-weight="bold" fill="#f59e0b">f</text>
+                                </g>
+                                <!-- Gravity W (Always strictly vertical downward from block center) -->
+                                <line id="vec-w" x1="175" y1="122" x2="175" y2="185" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+                                <text id="lbl-w" x="182" y="182" font-size="10" font-weight="bold" fill="#ef4444">W=20N</text>
+                            </svg>
+                        </div>
+
+                        <!-- Slider Control -->
+                        <div class="mt-3 flex items-center gap-3">
+                            <label for="incline-slider" class="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                                斜面傾角 $\theta$：<span id="slider-deg-val" class="font-mono text-indigo-600 dark:text-indigo-400">30°</span>
+                            </label>
+                            <input id="incline-slider" type="range" min="10" max="60" value="30" class="w-full">
+                        </div>
+
+                        <!-- Live Telemetry Readouts -->
+                        <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+                            <div class="bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                                <div class="text-[10px] text-slate-500 dark:text-slate-400">重力平行 $mg\sin\theta$</div>
+                                <div id="readout-mgsin" class="font-mono font-bold text-xs sm:text-sm text-rose-600 dark:text-rose-400 mt-0.5">10.0 N</div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                                <div class="text-[10px] text-slate-500 dark:text-slate-400">法向力 $R=mg\cos\theta$</div>
+                                <div id="readout-r" class="font-mono font-bold text-xs sm:text-sm text-blue-600 dark:text-blue-400 mt-0.5">17.3 N</div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                                <div class="text-[10px] text-slate-500 dark:text-slate-400">所需拉力 $T$</div>
+                                <div id="readout-t" class="font-mono font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">14.0 N</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Grid Dashboard -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left 2x2 Action Cards (7 cols on lg) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    
+                    <!-- Card 1: 10-Q MC Quiz -->
+                    <div class="bento-card relative rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-500/30 hover:border-indigo-500 p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-2xl">
+                                    🎯
+                                </div>
+                                <span id="lobby-best-score" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/90 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+                                    最高紀錄：尚未挑戰
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-extrabold mt-4 text-slate-900 dark:text-white">10 題互動選擇題測驗</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                涵蓋 8 大核心課題，每題設有專屬「迷思解說」，即時拆解概念盲點。
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                            <label class="flex items-center justify-between cursor-pointer select-none">
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">⏱️ 15 分鐘 DSE 限時模式</span>
+                                <div class="relative inline-flex items-center">
+                                    <input type="checkbox" id="timer-mode-toggle" class="sr-only peer">
+                                    <div class="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                                </div>
+                            </label>
+                            <button onclick="startQuizFromLobby()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition cursor-pointer">
+                                立即開始測驗 →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Visual Notes & SVG Diagrams -->
+                    <div onclick="switchView('notes')" class="bento-card cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-2xl">
+                                    📘
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/90 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800">
+                                    考前必讀
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-extrabold mt-4 text-slate-900 dark:text-white">核心筆記與 SVG 物理圖解</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                3 大必考情境圖解 + 常見陷阱拆解，清晰標示隔離體圖與力矩方向。
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                            <span>進入圖解溫習室</span>
+                            <span>→</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: 20 Short-Answer LQ Drill -->
+                    <div onclick="switchView('lq')" class="bento-card cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950 flex items-center justify-center text-2xl">
+                                    ✍️
+                                </div>
+                                <span id="lobby-lq-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/90 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800">
+                                    已掌握 0 / 20 題
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-extrabold mt-4 text-slate-900 dark:text-white">20 題短答特訓 (LQ)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                強化文字解釋與概念推演能力，附設一鍵顯示參考答案與掌握度追蹤。
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm font-bold text-amber-600 dark:text-amber-400">
+                            <span>開始短答操練</span>
+                            <span>→</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Intelligent Mistake Bank -->
+                    <div onclick="switchView('mistakes')" class="bento-card cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 flex items-center justify-center text-2xl">
+                                    📕
+                                </div>
+                                <span id="lobby-mistake-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-50 dark:bg-rose-950/90 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800">
+                                    待重溫錯題：0 題
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-extrabold mt-4 text-slate-900 dark:text-white">智能錯題本</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                自動收錄你在測驗中答錯的題目與專屬迷思提醒，集中火力清零弱點。
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm font-bold text-rose-600 dark:text-rose-400">
+                            <span>檢視錯題清單</span>
+                            <span>→</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Diagnostic Mastery Radar Panel (5 cols on lg) -->
+                <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                📊 功課弱項診斷雷達
+                            </h3>
+                            <span class="text-xs font-mono text-slate-400">CH08 表現分析</span>
+                        </div>
+
+                        <!-- Past Homework Pills -->
+                        <div class="flex flex-wrap gap-1.5 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Part2 拆力: 86%</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Part3 斜面: 100%</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Part4 力矩: 79%</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">總練習: 55%</span>
+                        </div>
+
+                        <!-- Topic Progress Bars -->
+                        <div class="space-y-3.5">
+                            <!-- Topic 1 -->
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-700 dark:text-slate-200">[2.3.3] 斜面運動與牛頓第二定律</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">頭號弱項</span>
+                                        <span class="font-mono font-bold text-rose-600 dark:text-rose-400">0%</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-rose-500 rounded-full" style="width: 3%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Topic 2 -->
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-700 dark:text-slate-200">[2.3.1] 隔離體圖 (FBD) 繪製</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">重點補底</span>
+                                        <span class="font-mono font-bold text-amber-600 dark:text-amber-400">40%</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-500 rounded-full" style="width: 40%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Topic 3 -->
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-700 dark:text-slate-200">[2.3.6] 繩斷後摩擦力變化</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">重點補底</span>
+                                        <span class="font-mono font-bold text-amber-600 dark:text-amber-400">50%</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-500 rounded-full" style="width: 50%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Topic 4 -->
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-700 dark:text-slate-200">[2.5.2] 力矩平衡與距離計算</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">重點補底</span>
+                                        <span class="font-mono font-bold text-amber-600 dark:text-amber-400">57%</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-500 rounded-full" style="width: 57%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Topic 5 -->
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-700 dark:text-slate-200">[2.4.2] 單擺最高點張力分解</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">穩固進階</span>
+                                        <span class="font-mono font-bold text-blue-600 dark:text-blue-400">75%</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Topic 6 -->
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-700 dark:text-slate-200">[2.4.3] 共面力平衡方程</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">表現良好</span>
+                                        <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">86%</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: 86%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Topic 7 -->
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="font-bold text-slate-700 dark:text-slate-200">[2.5.1 & 2.6.3] 力矩vs功 / 能量轉換</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">綜合鞏固</span>
+                                        <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">100%</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 text-xs text-indigo-800 dark:text-indigo-200 leading-relaxed">
+                        💡 <strong>AI 溫習策略：</strong> 優先攻克 <strong>[2.3.3] 斜面運動學結合 $F=ma$</strong> 與 <strong>[2.3.1] 隔離體圖</strong>，這兩項在 DSE 佔分極高且最易因正負號出錯！
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: INTERACTIVE 10-QUESTION MC QUIZ
+        ========================================================== -->
+        <section id="view-quiz" class="tab-panel max-w-4xl mx-auto space-y-6">
+            <!-- Top Quiz Control Header -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <button onclick="switchView('lobby')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 transition cursor-pointer">
+                        ← 返回主大廳
+                    </button>
+                    
+                    <div class="flex items-center gap-3">
+                        <div id="quiz-timer-box" class="hidden px-3 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-mono text-xs font-bold flex items-center gap-1.5">
+                            <span>⏱️</span>
+                            <span id="quiz-timer-display">15:00</span>
+                        </div>
+                        <div class="text-xs font-bold text-slate-600 dark:text-slate-300">
+                            得分：<span id="quiz-live-score" class="font-mono text-indigo-600 dark:text-indigo-400 text-sm">0</span> / 10
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Clickable Question Pills 1-10 -->
+                <div id="quiz-pills" class="flex flex-wrap items-center justify-center gap-2"></div>
+            </div>
+
+            <!-- Active Question Card -->
+            <div id="quiz-question-container" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-md">
+                <!-- Injected dynamically -->
+            </div>
+
+            <!-- Quiz Results Card (Hidden until finished) -->
+            <div id="quiz-results-container" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xl text-center space-y-6">
+                <!-- Injected dynamically -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: VISUAL STUDY NOTES (With Custom Vector SVGs)
+        ========================================================== -->
+        <section id="view-notes" class="tab-panel max-w-5xl mx-auto space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">📘 核心筆記與 SVG 物理圖解</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">針對你的失分弱項整理之黃金法則、向量圖解與 DSE 常見陷阱</p>
+                </div>
+                <button onclick="switchView('lobby')" class="px-4 py-2 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer">
+                    ← 返回主大廳
+                </button>
+            </div>
+
+            <!-- Note Section 1: [2.3.1 & 2.3.6] -->
+            <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-md space-y-6">
+                <div class="flex flex-wrap items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <span class="px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono text-xs font-bold">[2.3.1 & 2.3.6]</span>
+                    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">隔離體圖 (FBD) 與斜面摩擦力變化</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                            <div class="font-bold text-slate-900 dark:text-white">📌 核心原則與公式</div>
+                            <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                                <li><strong>隔離體圖鐵律</strong>：只畫出<strong>實際作用在該物體上的力</strong>（重力 $W$、法向力 $R$、拉力 $T$、摩擦力 $f$），絕不畫出「合力」、「向心力」或「分力」。</li>
+                                <li><strong>勻速向上拉動平衡方程</strong>：
+                                    <br>沿斜面方向：$T = mg\sin\theta + f$
+                                    <br>垂直斜面方向：$R = mg\cos\theta$
+                                </li>
+                                <li><strong>繩子突然斷開的物理過程</strong>：張力 $T$ <strong>瞬間變為零</strong>。方塊因慣性繼續向上滑行時，滑動摩擦力 $f$ 仍指向<strong>沿斜面向下</strong>（阻礙向上運動），淨力向下使方塊減速至停下；停下後若靜摩擦力足夠，則轉為<strong>沿斜面向上</strong>以平衡 $mg\sin\theta$。</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60 text-sm">
+                            <div class="font-bold text-rose-800 dark:text-rose-300 mb-1">⚠️ 常見陷阱</div>
+                            <p class="text-rose-900/90 dark:text-rose-200/90">
+                                誤以為「物體勻速向上動 = 沒有摩擦力」或「向上動所以摩擦力向上」。記住：<strong>摩擦力永遠與物體相對於接觸面的運動方向相反！</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Vector SVG Diagram 1: Block pulled up rough incline -->
+                    <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                        <div class="text-xs font-bold text-center text-slate-500 dark:text-slate-400 mb-2">圖解 1：粗糙斜面上勻速向上拉動的方塊 FBD</div>
+                        <svg viewBox="0 0 340 230" class="w-full h-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                            <defs>
+                                <marker id="n1-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/></marker>
+                                <marker id="n1-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker>
+                                <marker id="n1-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/></marker>
+                                <marker id="n1-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+                            </defs>
+                            <!-- Incline -->
+                            <polygon points="30,200 310,200 310,75" fill="rgba(99,102,241,0.1)" stroke="#6366f1" stroke-width="2"/>
+                            <text x="75" y="192" font-size="12" font-weight="bold" fill="#6366f1">θ</text>
+                            <!-- Motion Direction Indicator -->
+                            <line x1="95" y1="115" x2="145" y2="93" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#n1-green)"/>
+                            <text x="85" y="95" font-size="11" font-weight="bold" fill="#64748b">勻速運動方向 v</text>
+
+                            <!-- Block & Forces rotated -24 deg -->
+                            <g transform="translate(185, 131) rotate(-24)">
+                                <rect x="-26" y="-32" width="52" height="32" rx="4" fill="#6366f1" stroke="#312e81" stroke-width="1.5"/>
+                                <circle cx="0" cy="-16" r="3" fill="#ffffff"/>
+                                <!-- Normal R -->
+                                <line x1="0" y1="-32" x2="0" y2="-92" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#n1-blue)"/>
+                                <text x="8" y="-82" font-size="12" font-weight="bold" fill="#3b82f6">法向力 R</text>
+                                <!-- Tension T -->
+                                <line x1="26" y1="-16" x2="92" y2="-16" stroke="#10b981" stroke-width="2.5" marker-end="url(#n1-green)"/>
+                                <text x="58" y="-24" font-size="12" font-weight="bold" fill="#10b981">拉力 T</text>
+                                <!-- Friction f -->
+                                <line x1="-26" y1="-4" x2="-82" y2="-4" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#n1-amber)"/>
+                                <text x="-95" y="-12" font-size="12" font-weight="bold" fill="#f59e0b">摩擦力 f</text>
+                            </g>
+                            <!-- Gravity W vertically down -->
+                            <line x1="179" y1="117" x2="179" y2="195" stroke="#ef4444" stroke-width="2.5" marker-end="url(#n1-red)"/>
+                            <text x="187" y="190" font-size="12" font-weight="bold" fill="#ef4444">重力 W = mg</text>
+                        </svg>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Note Section 2: [2.3.3 & 2.4.2] -->
+            <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-md space-y-6">
+                <div class="flex flex-wrap items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <span class="px-3 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-mono text-xs font-bold">[2.3.3 & 2.4.2]</span>
+                    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">斜面運動學結合 $F=ma$ 與單擺最高點分析</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                            <div class="font-bold text-slate-900 dark:text-white">📌 解題兩步曲與關鍵公式</div>
+                            <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                                <li><strong>步驟一（運動學求加速度 $a$）</strong>：利用 $v^2 = u^2 + 2as$ 或 $v = u + at$ 求出減速度或加速度大小。</li>
+                                <li><strong>步驟二（牛頓第二定律 $F_{\text{net}} = ma$）</strong>：
+                                    <br>• 減速下滑時（$f > mg\sin\theta$）：$f - mg\sin\theta = ma$
+                                    <br>• 加速下滑時（$mg\sin\theta > f$）：$mg\sin\theta - f = ma$
+                                </li>
+                                <li><strong>單擺在最高點（瞬時速率 $v = 0$）</strong>：
+                                    <br>• 沿繩方向沒有向心加速度（$v^2/r = 0$），故張力平衡重力沿繩分量：$$T = mg\cos\theta$$
+                                    <br>• 切線方向淨力不為零（$F_{\text{tangent}} = mg\sin\theta$），故擺錘<strong>並非處於平衡狀態</strong>！
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60 text-sm">
+                            <div class="font-bold text-rose-800 dark:text-rose-300 mb-1">⚠️ 常見陷阱</div>
+                            <p class="text-rose-900/90 dark:text-rose-200/90">
+                                單擺最高點張力是 $T = mg\cos\theta$，<strong>千萬不要寫成 $T = mg / \cos\theta$</strong>（那是被水平力拉住靜止平衡時的公式）！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Vector SVG Diagram 2: Pendulum Bob at Peak -->
+                    <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                        <div class="text-xs font-bold text-center text-slate-500 dark:text-slate-400 mb-2">圖解 2：單擺在最高點 ($v=0$) 的受力與重力分解</div>
+                        <svg viewBox="0 0 340 230" class="w-full h-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                            <defs>
+                                <marker id="n2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/></marker>
+                                <marker id="n2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/></marker>
+                                <marker id="n2-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6"/></marker>
+                            </defs>
+                            <!-- Ceiling -->
+                            <line x1="60" y1="22" x2="220" y2="22" stroke="#64748b" stroke-width="3"/>
+                            <!-- Vertical dashed line -->
+                            <line x1="130" y1="22" x2="130" y2="175" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <!-- Swing arc -->
+                            <path d="M 70 140 Q 130 185 215 130" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                            <!-- String at 35 deg -->
+                            <line x1="130" y1="22" x2="205" y2="130" stroke="#475569" stroke-width="2"/>
+                            <text x="142" y="65" font-size="12" font-weight="bold" fill="#6366f1">θ</text>
+                            
+                            <!-- Tension T along string -->
+                            <line x1="205" y1="130" x2="165" y2="72" stroke="#10b981" stroke-width="2.5" marker-end="url(#n2-green)"/>
+                            <text x="175" y="75" font-size="12" font-weight="bold" fill="#10b981">張力 T</text>
+
+                            <!-- Gravity W vertically down -->
+                            <line x1="205" y1="130" x2="205" y2="215" stroke="#ef4444" stroke-width="2.5" marker-end="url(#n2-red)"/>
+                            <text x="213" y="212" font-size="12" font-weight="bold" fill="#ef4444">重力 W = mg</text>
+
+                            <!-- Dotted component along string (mg cos θ) -->
+                            <line x1="205" y1="130" x2="245" y2="188" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="3 3"/>
+                            <text x="247" y="182" font-size="11" font-weight="bold" fill="#8b5cf6">mg cosθ</text>
+
+                            <!-- Tangent Net Force (mg sin θ) -->
+                            <line x1="205" y1="130" x2="160" y2="161" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#n2-purple)"/>
+                            <text x="98" y="168" font-size="11" font-weight="bold" fill="#8b5cf6">淨力 mg sinθ</text>
+
+                            <!-- Pendulum Bob -->
+                            <circle cx="205" cy="130" r="11" fill="#4f46e5" stroke="#312e81" stroke-width="2"/>
+                            <text x="222" y="128" font-size="11" font-weight="bold" fill="#64748b">最高點 (v=0)</text>
+                        </svg>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Note Section 3: [2.5.1 & 2.5.2] -->
+            <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-md space-y-6">
+                <div class="flex flex-wrap items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <span class="px-3 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono text-xs font-bold">[2.5.1 & 2.5.2]</span>
+                    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">力矩平衡原理、力臂計算與物體穩定性</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                            <div class="font-bold text-slate-900 dark:text-white">📌 核心原則與公式</div>
+                            <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                                <li><strong>力矩定義</strong>：$\text{Moment} = F \times d_{\perp}$，其中 $d_{\perp}$ 必須是支點到力作用線的<strong>垂直距離（力臂）</strong>。</li>
+                                <li><strong>力矩平衡條件</strong>：對同一支點 $O$，$$\text{順時針力矩總和} = \text{逆時針力矩總和}$$</li>
+                                <li><strong>力矩 vs 機械功</strong>：力矩是描述<strong>轉動效應</strong>（具有方向性，單位 $\text{N m}$）；機械功是描述<strong>能量轉移</strong>（純量，單位 $\text{J}$）。</li>
+                                <li><strong>穩定性兩大關鍵</strong>：重心越<strong>低</strong>、支撐底座（輪距）越<strong>闊</strong>，物體翻側前可傾斜的最大角度越大，越不易翻倒。</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60 text-sm">
+                            <div class="font-bold text-rose-800 dark:text-rose-300 mb-1">⚠️ 常見陷阱</div>
+                            <p class="text-rose-900/90 dark:text-rose-200/90">
+                                米尺題目常給出「刻度讀數」（例如支點在 $0.4\text{ m}$ 刻度，重物在 $1.0\text{ m}$ 刻度），計算力矩時必須先相減求出<strong>距離支點的力臂</strong> $d = 1.0 - 0.4 = 0.6\text{ m}$，切勿直接代刻度值！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Vector SVG Diagram 3: Balanced Beam on Pivot O -->
+                    <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                        <div class="text-xs font-bold text-center text-slate-500 dark:text-slate-400 mb-2">圖解 3：繞支點 O 的順時針與逆時針力矩平衡</div>
+                        <svg viewBox="0 0 340 230" class="w-full h-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                            <defs>
+                                <marker id="n3-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/></marker>
+                                <marker id="n3-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker>
+                            </defs>
+                            <!-- Beam -->
+                            <rect x="30" y="85" width="280" height="12" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                            <!-- Pivot O at x=155 -->
+                            <polygon points="155,97 140,130 170,130" fill="#6366f1" stroke="#312e81" stroke-width="1.5"/>
+                            <text x="155" y="146" font-size="12" font-weight="bold" fill="#6366f1" text-anchor="middle">支點 O</text>
+
+                            <!-- Left Weight F1 (Anti-clockwise) -->
+                            <line x1="65" y1="97" x2="65" y2="165" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#n3-blue)"/>
+                            <rect x="50" y="120" width="30" height="24" rx="4" fill="#3b82f6"/>
+                            <text x="65" y="136" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">R</text>
+                            <text x="65" y="182" font-size="11" font-weight="bold" fill="#3b82f6" text-anchor="middle">逆時針 F₁·d₁</text>
+
+                            <!-- Right Weight F2 (Clockwise) -->
+                            <line x1="275" y1="97" x2="275" y2="165" stroke="#ef4444" stroke-width="2.5" marker-end="url(#n3-red)"/>
+                            <rect x="260" y="120" width="30" height="24" rx="4" fill="#ef4444"/>
+                            <text x="275" y="136" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Q</text>
+                            <text x="275" y="182" font-size="11" font-weight="bold" fill="#ef4444" text-anchor="middle">順時針 F₂·d₂</text>
+
+                            <!-- Distance Dimension Arrows -->
+                            <line x1="65" y1="68" x2="152" y2="68" stroke="#64748b" stroke-width="1.5"/>
+                            <text x="108" y="61" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">力臂 d₁</text>
+                            
+                            <line x1="158" y1="68" x2="275" y2="68" stroke="#64748b" stroke-width="1.5"/>
+                            <text x="216" y="61" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">力臂 d₂</text>
+
+                            <!-- Equation Footer -->
+                            <text x="170" y="212" font-size="12" font-weight="bold" fill="#10b981" text-anchor="middle">平衡條件：F₁ × d₁ = F₂ × d₂</text>
+                        </svg>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: 20 SHORT-ANSWER LQ DRILL
+        ========================================================== -->
+        <section id="view-lq" class="tab-panel max-w-5xl mx-auto space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-md">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">✍️ 20 題短答特訓 (LQ)</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">先在腦海或草稿紙上組織完整物理字眼，再點擊核對參考答案！</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="lq-progress-pill" class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-bold text-xs border border-amber-200 dark:border-amber-800">
+                            已掌握：0 / 20 題
+                        </span>
+                        <button onclick="switchView('lobby')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer">
+                            ← 主大廳
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex items-center gap-2 mt-5">
+                    <button onclick="setLqFilter('all')" data-lq-filter="all" class="lq-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition cursor-pointer">全部 (20)</button>
+                    <button onclick="setLqFilter('unmastered')" data-lq-filter="unmastered" class="lq-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer">未掌握</button>
+                    <button onclick="setLqFilter('mastered')" data-lq-filter="mastered" class="lq-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer">已掌握</button>
+                </div>
+            </div>
+
+            <!-- LQ Cards Grid -->
+            <div id="lq-list-container" class="space-y-4"></div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 5: INTELLIGENT MISTAKE BANK
+        ========================================================== -->
+        <section id="view-mistakes" class="tab-panel max-w-4xl mx-auto space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-md flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        📕 智能錯題本
+                    </h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">自動收錄你在選擇題測驗中答錯的題目，針對迷思逐一擊破。</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="clearMistakes()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold transition cursor-pointer">
+                        🗑️ 清空已重溫錯題
+                    </button>
+                    <button onclick="switchView('lobby')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer">
+                        ← 返回主大廳
+                    </button>
+                </div>
+            </div>
+
+            <div id="mistakes-list-container" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Custom Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl flex items-center gap-2">
+            <span id="toast-msg">提示訊息</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // 1. DATA BANK (10 MC QUESTIONS + 20 LQ QUESTIONS)
+        // =========================================================
+        const MC_QUESTIONS = [
+            {
+                id: 1,
+                topicId: "[2.3.1]",
+                topicName: "隔離體圖 (FBD) 繪製",
+                question: "一個方塊被繩子沿著粗糙斜面向上「勻速」拉動。下列關於方塊隔離體圖 (FBD) 的描述，哪一項是正確的？",
+                options: [
+                    {
+                        text: "摩擦力沿斜面向下，拉力沿斜面向上，法向力垂直斜面向上，重力鉛直向下。",
+                        isCorrect: true,
+                        feedback: "完全正確！你準確掌握了所有實際作用力及其方向：摩擦力阻礙向上運動故沿斜面向下。"
+                    },
+                    {
+                        text: "摩擦力沿斜面向上，拉力沿斜面向上，法向力垂直斜面向上，重力鉛直向下。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：摩擦力永遠阻礙物體的相對運動。既然方塊正在「向上」移動，滑動摩擦力必須指向「沿斜面向下」，而不是向上！"
+                    },
+                    {
+                        text: "因為方塊作勻速運動，所以沿斜面方向沒有淨力，隔離體圖上不需要畫出拉力與摩擦力。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：「淨力為零」代表各力互相抵消，並不等於「沒有力作用」！隔離體圖必須畫出所有實際作用在物體上的力。"
+                    },
+                    {
+                        text: "除了重力、法向力、拉力和摩擦力外，還需在沿斜面向上方向畫出一個「淨動力」箭頭。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：隔離體圖 (FBD) 絕對不能畫出「合力」或「淨動力」，只能畫出實際施力的來源。"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                topicId: "[2.3.1]",
+                topicName: "隔離體圖 (FBD) 繪製",
+                question: "單擺擺錘在擺動過程中到達最高點（瞬時靜止）。此時擺錘的隔離體圖應包含哪些力？",
+                options: [
+                    {
+                        text: "只有向下的重力和沿繩向上的張力。",
+                        isCorrect: true,
+                        feedback: "答對了！在最高點時，擺錘只與繩子接觸並受地球引力，因此只有張力與重力兩個實際作用力。"
+                    },
+                    {
+                        text: "向下的重力、沿繩向上的張力，以及沿切線向下的回復力。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：「回復力」只是重力沿切線方向的分量，並非額外獨立的力。在隔離體圖中，不能同時畫出重力及其分量！"
+                    },
+                    {
+                        text: "向下的重力、沿繩向上的張力，以及沿繩向外的離心力。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：在慣性參考系中並不存在「離心力」。且擺錘在最高點瞬時速率為零，所需向心力亦為零。"
+                    },
+                    {
+                        text: "因為擺錘在最高點瞬時靜止，所以繩子沒有張力，只受向下的重力。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：速率為零不代表張力為零！此時張力仍需平衡重力沿繩方向的分量 $mg\\cos\\theta$。"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                topicId: "[2.3.3]",
+                topicName: "斜面運動與牛頓第二定律",
+                question: "一塊質量為 $2\\text{ kg}$ 的方塊從傾角為 $30^\\circ$ 的粗糙斜面滑下，由初速度 $8\\text{ m s}^{-1}$ 勻減速至靜止所移動的距離為 $8\\text{ m}$。方塊和斜面之間的摩擦力是多少？（取 $g = 10\\text{ m s}^{-2}$）",
+                options: [
+                    {
+                        text: "$18\\text{ N}$",
+                        isCorrect: true,
+                        feedback: "太棒了！由 $v^2 = u^2 + 2as$ 得 $0 = 8^2 + 2a(8) \\implies a = -4\\text{ m s}^{-2}$（沿斜面向上）。根據 $f - mg\\sin 30^\\circ = ma$，得出 $f = 10 + 2(4) = 18\\text{ N}$。"
+                    },
+                    {
+                        text: "$2\\text{ N}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：減速度為 $4\\text{ m s}^{-2}$ 沿斜面向上，故 $f - mg\\sin 30^\\circ = ma \\implies f = 10 + 8 = 18\\text{ N}$。你誤算成 $10 - 8 = 2\\text{ N}$，正負號方向搞反了！"
+                    },
+                    {
+                        text: "$8\\text{ N}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：你只算出了沿斜面向上的淨力 $ma = 2 \\times 4 = 8\\text{ N}$，忘記還要加上重力沿斜面向下的分量 $mg\\sin 30^\\circ = 10\\text{ N}$！"
+                    },
+                    {
+                        text: "$10\\text{ N}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：方塊正在「減速」下滑而非勻速下滑，因此摩擦力必須大於重力沿斜面的分量 $10\\text{ N}$。"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                topicId: "[2.3.3]",
+                topicName: "斜面運動與牛頓第二定律",
+                question: "承上題情境，若另一個質量為 $2\\text{ kg}$ 的方塊從靜止開始沿傾角 $30^\\circ$ 的粗糙斜面加速下滑，已知滑動摩擦力為 $6\\text{ N}$，重力沿斜面向下的分量為 $10\\text{ N}$。方塊下滑的加速度大小為何？",
+                options: [
+                    {
+                        text: "$2\\text{ m s}^{-2}$",
+                        isCorrect: true,
+                        feedback: "計算準確！沿斜面向下為正：$F_{\\text{net}} = 10 - 6 = 4\\text{ N}$，再由 $a = F_{\\text{net}}/m = 4/2 = 2\\text{ m s}^{-2}$。"
+                    },
+                    {
+                        text: "$8\\text{ m s}^{-2}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：你誤將重力分量與摩擦力相加 $(10 + 6)/2 = 8\\text{ m s}^{-2}$。下滑時摩擦力沿斜面向上，與下滑方向相反，應該相減！"
+                    },
+                    {
+                        text: "$5\\text{ m s}^{-2}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：你忽略了滑動摩擦力，直接用 $10/2 = 5\\text{ m s}^{-2}$ 計算。"
+                    },
+                    {
+                        text: "$4\\text{ m s}^{-2}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：你算出了淨力為 $10 - 6 = 4\\text{ N}$，但忘記代入 $F_{\\text{net}} = ma$ 除以質量 $m = 2\\text{ kg}$！"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                topicId: "[2.3.6]",
+                topicName: "繩斷後摩擦力變化",
+                question: "一方塊原本被繩子牽引沿粗糙斜面向上運動（已知斜面對方塊的滑動摩擦力大於重力沿斜面向下的分量）。突然繩子斷開，方塊繼續向上滑行直至停下，然後靜止在斜面上。關於此過程的受力變化，下列哪項分析正確？",
+                options: [
+                    {
+                        text: "繩斷後向上滑行時，滑動摩擦力沿斜面向下；當方塊停下靜止後，靜摩擦力改為沿斜面向上以平衡重力分量。",
+                        isCorrect: true,
+                        feedback: "非常清晰！運動方向改變（從向上滑行變為有向下滑的趨勢），摩擦力的方向亦隨之改變。"
+                    },
+                    {
+                        text: "繩斷後向上滑行時，滑動摩擦力立即變為沿斜面向上；停下後摩擦力變為零。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：摩擦力方向永遠阻礙運動或運動趨勢。向上滑行時方塊仍向上動，故摩擦力仍向下；停下後為防止下滑，靜摩擦力才轉為向上。"
+                    },
+                    {
+                        text: "繩斷的瞬間，繩子的張力會逐漸減小至零，使方塊緩慢停下。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：繩子斷開的瞬間，張力會立即消失變為零，並不會「逐漸減小」。"
+                    },
+                    {
+                        text: "方塊停下並靜止於斜面上時，靜摩擦力大小等於原來的滑動摩擦力。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：靜止時靜摩擦力只需平衡重力沿斜面的分量 ($f_s = mg\\sin\\theta$)，小於之前的滑動摩擦力。"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                topicId: "[2.4.2]",
+                topicName: "單擺最高點張力分解",
+                question: "一個質量為 $m$ 的單擺擺錘擺動至最高點，繩子與鉛垂線夾角為 $\\theta$。若此瞬間擺錘速率為零，沿繩方向的張力 $T$ 大小為何？",
+                options: [
+                    {
+                        text: "$T = mg\\cos\\theta$",
+                        isCorrect: true,
+                        feedback: "正確！沿繩方向沒有向心加速度（$v=0$），因此張力 $T$ 剛好平衡重力沿繩方向的分量 $mg\\cos\\theta$。"
+                    },
+                    {
+                        text: "$T = mg\\sin\\theta$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：$mg\\sin\\theta$ 是重力沿「切線方向」的分量，它提供切線加速度使擺錘向下擺動，並非沿繩方向。"
+                    },
+                    {
+                        text: "$T = \\dfrac{mg}{\\cos\\theta}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：這是擺錘受水平力拉住「靜止平衡」時的公式。擺錘在最高點並非靜止平衡（切線方向有淨力），應將重力沿繩方向分解。"
+                    },
+                    {
+                        text: "$T = 0$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：擺錘在最高點只是「瞬時速率為零」，重力仍有垂直於切線的分量拉扯細繩，因此張力不為零。"
+                    }
+                ]
+            },
+            {
+                id: 7,
+                topicId: "[2.4.3]",
+                topicName: "共面力平衡方程",
+                question: "一盞吊燈被兩根張力分別為 $T_1$ 和 $T_2$ 的輕繩懸掛並處於靜止狀態。若 $T_1$ 的繩與水平夾角為 $30^\\circ$，$T_2$ 的繩為水平方向。下列水平方向受力平衡方程式何者正確？",
+                options: [
+                    {
+                        text: "$T_1 \\cos 30^\\circ = T_2$",
+                        isCorrect: true,
+                        feedback: "完全正確！$T_1$ 的水平分量為 $T_1\\cos 30^\\circ$，與水平向左／右的 $T_2$ 大小相等、方向相反。"
+                    },
+                    {
+                        text: "$T_1 \\sin 30^\\circ = T_2$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：夾角 $30^\\circ$ 是與「水平線」的夾角，因此水平分量應取鄰邊 $\\cos 30^\\circ$，而 $\\sin 30^\\circ$ 是垂直分量。"
+                    },
+                    {
+                        text: "$T_1 = T_2 \\cos 30^\\circ$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：$T_2$ 本身已是水平力，不需再分解；應該將斜向的 $T_1$ 分解為水平分量來與 $T_2$ 平衡。"
+                    },
+                    {
+                        text: "$T_1 + T_2 \\cos 30^\\circ = 0$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：$T_1$ 與 $T_2$ 方向相反，且斜繩應乘以三角函數分量，兩力大小不能直接相加。"
+                    }
+                ]
+            },
+            {
+                id: 8,
+                topicId: "[2.5.1]",
+                topicName: "力矩 vs 機械功",
+                question: "力矩 (Moment) 與機械功 (Work done) 的單位皆可寫為 $\\text{N m}$。關於兩者的物理意義與計算方向，下列敘述何者正確？",
+                options: [
+                    {
+                        text: "力矩描述力的轉動效應，需取「垂直距離」，具順／逆時針方向性；作功描述能量轉移，需取「沿力方向的位移」，是純量。",
+                        isCorrect: true,
+                        feedback: "概念非常透徹！雖然單位形式看似相同，但兩者的物理本質與距離取值方式截然不同。"
+                    },
+                    {
+                        text: "兩者皆為向量，且計算時都必須使用施力方向與移動方向的夾角餘弦 ($\\cos\\theta$)。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：機械功是純量（無方向），而力矩使用的是「垂直距離（力臂）」，兩者物理意義完全不同。"
+                    },
+                    {
+                        text: "力矩是能量的一種形式，因此 $1\\text{ N m}$ 的力矩等同於消耗了 $1\\text{ J}$ 的能量。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：雖然單位形式相同，但力矩代表「轉動效應」，絕不能寫成焦耳 ($\\text{J}$)，也不是能量。"
+                    },
+                    {
+                        text: "只要物體受力的力矩不為零，該力就一定對物體作了機械功。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：若支點固定且物體未發生轉動位移，力矩不為零但作功為零。"
+                    }
+                ]
+            },
+            {
+                id: 9,
+                topicId: "[2.5.2]",
+                topicName: "力矩平衡與距離計算",
+                question: "輕質平板放在矮牆支點 $O$ 上，左側 $A$ 端距 $O$ 點 $40\\text{ cm}$，右側距 $O$ 點 $50\\text{ cm}$ 的 $B$ 處放著質量為 $10\\text{ kg}$ 的箱子 $Q$。若改在左側懸掛質量為 $16\\text{ kg}$ 的重物 $R$，則 $R$ 應距離支點 $O$ 多遠才能使平板保持水平平衡？",
+                options: [
+                    {
+                        text: "$31.25\\text{ cm}$",
+                        isCorrect: true,
+                        feedback: "完美！由力矩平衡：$16g \\times d = 10g \\times 50 \\implies d = 500 / 16 = 31.25\\text{ cm}$。"
+                    },
+                    {
+                        text: "$80.0\\text{ cm}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：你將方程列反了（算成了 $16 \\times 50 / 10$）。質量較大的重物 $R$ 需要「較短」的力臂才能產生相同的力矩。"
+                    },
+                    {
+                        text: "$25.0\\text{ cm}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：計算錯誤！請使用力矩平衡原理：$\\text{順時針力矩} = \\text{逆時針力矩}$，即 $10 \\times 50 = 16 \\times d$。"
+                    },
+                    {
+                        text: "$40.0\\text{ cm}$",
+                        isCorrect: false,
+                        feedback: "迷思提醒：$40\\text{ cm}$ 是原來掛 $12.5\\text{ kg}$ 物體 $P$ 時的位置；換成更重的 $16\\text{ kg}$ 物體 $R$ 後，必須移近支點 $O$ 才能維持平衡。"
+                    }
+                ]
+            },
+            {
+                id: 10,
+                topicId: "[2.6.3]",
+                topicName: "單擺能量轉換",
+                question: "在單擺擺動過程中，當擺錘由最低點上升到達最高點瞬間，下列關於能量及速率的敘述何者正確？（忽略空氣阻力）",
+                options: [
+                    {
+                        text: "瞬時速率為零，動能完全轉換為重力勢能。",
+                        isCorrect: true,
+                        feedback: "滿分！忽略空氣阻力時機械能守恆，最高點動能為零，重力勢能達到最大。"
+                    },
+                    {
+                        text: "速率達到最大值，因為高度最高使重力勢能最大。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：根據能量守恆，高度最高時重力勢能最大，因此動能必須最小（為零），速率為零而非最大。"
+                    },
+                    {
+                        text: "瞬時速率為零，且此時擺錘的加速度亦為零。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：最高點只是「瞬時速率為零」，由於切線方向仍有重力分量 $mg\\sin\\theta$ 作用，擺錘具有切線加速度，馬上會向下回擺。"
+                    },
+                    {
+                        text: "動能與重力勢能同時達到最大值。",
+                        isCorrect: false,
+                        feedback: "迷思提醒：在沒有外力作功及能量損耗下，系統總機械能守恆，動能與重力勢能此消彼長，不可能同時最大。"
+                    }
+                ]
+            }
+        ];
+
+        const LQ_QUESTIONS = [
+            { id: 1, topic: "[2.3.1]", q: "什麼是法向力？它的方向如何決定？", a: "法向力是接觸面對物體施加的垂直支撐力，其方向永遠「垂直於接觸面」並指向被支撐的物體。" },
+            { id: 2, topic: "[2.3.6]", q: "動摩擦力與靜摩擦力的主要分別是什麼？", a: "靜摩擦力作用於相對靜止但有運動趨勢的物體上，大小隨外力變化（$0 \\le f_s \\le f_{\\max}$）；滑動摩擦力作用於相對滑動中的物體上，大小通常保持恆定。" },
+            { id: 3, topic: "[2.3.3]", q: "當物體在斜面上勻速下滑時，沿斜面方向的淨力是多少？", a: "淨力為零（$0\\text{ N}$），因為物體作勻速運動（加速度 $a = 0$），沿斜面向上的摩擦力剛好平衡重力沿斜面向下的分量（$f = mg\\sin\\theta$）。" },
+            { id: 4, topic: "[2.3.3]", q: "寫出牛頓第二定律的公式及各符號意義。", a: "$F_{\\text{net}} = ma$，其中 $F_{\\text{net}}$ 為作用於物體的淨力（單位 $\\text{N}$），$m$ 為物體質量（單位 $\\text{kg}$），$a$ 為加速度（單位 $\\text{m s}^{-2}$）。" },
+            { id: 5, topic: "[2.3.6]", q: "為什麼繩子斷裂後，沿斜面向上滑動的物體還能繼續向上滑行一段距離？", a: "因為物體具有慣性，會保持原有的向上運動狀態；但由於受到沿斜面向下的重力分量與摩擦力（淨力向下），物體會減速直至瞬時停下。" },
+            { id: 6, topic: "[2.3.1]", q: "在慣性參考系中繪畫單擺隔離體圖時，需要畫出「離心力」嗎？", a: "不需要。在慣性參考系中並不存在「離心力」，實際作用在擺錘上的力只有向下的重力與沿繩向上的張力。" },
+            { id: 7, topic: "[2.6.3]", q: "單擺在最低點時，速率是最大還是零？", a: "速率達到最大值。因為此時重力勢能最低，根據機械能守恆，動能達到最大值。" },
+            { id: 8, topic: "[2.4.2]", q: "單擺在最高點時，重力沿切線方向的分量（$mg\\sin\\theta$）提供什麼作用？", a: "提供沿切線向下的淨力（回復力），使擺錘產生切線加速度並開始向下回擺。" },
+            { id: 9, topic: "[2.4.2]", q: "如何將一個與水平夾角為 $\\theta$ 的力 $F$ 分解為水平分量與垂直分量？", a: "水平分量為 $F_x = F\\cos\\theta$，垂直分量為 $F_y = F\\sin\\theta$。" },
+            { id: 10, topic: "[2.4.3]", q: "一個系統處於靜止平衡時，水平方向與垂直方向的淨力應為多少？", a: "水平方向淨力 $\\sum F_x = 0$，且垂直方向淨力 $\\sum F_y = 0$。" },
+            { id: 11, topic: "[2.5.1]", q: "寫出力矩的定義及其計算公式。", a: "力矩是力對物體產生的轉動效應，等於力的大小乘以支點到力作用線的垂直距離（力臂）：$\\text{Moment} = F \\times d_{\\perp}$。" },
+            { id: 12, topic: "[2.5.1]", q: "力矩和機械功的單位相同（$\\text{N m}$ / $\\text{J}$），它們的物理意義有何不同？", a: "力矩描述力的轉動效應（具有順／逆時針方向性），而機械功描述能量的轉移（純量，無方向性）。" },
+            { id: 13, topic: "[2.5.1]", q: "如果要增加順時針力矩，除了增加施力的大小，還可以改變什麼？", a: "可以增加施力作用線到支點的垂直距離（力臂 $d_{\\perp}$），例如使用更長的扳手或握在把手末端。" },
+            { id: 14, topic: "[2.5.2]", q: "在非輕質的均勻米尺平衡問題中，如何處理米尺本身的重量？", a: "將米尺的總重量視為集中作用於其幾何中心（即 $0.5\\text{ m}$ 刻度處的重心），並計算該重力對支點產生的力矩。" },
+            { id: 15, topic: "[2.5.2]", q: "什麼條件下可以假設米尺為「輕質」？", a: "當米尺本身的質量遠小於所懸掛重物的質量時，米尺重力產生的力矩可忽略不計。" },
+            { id: 16, topic: "[2.5.2]", q: "汽車的重心高低及輪距闊度如何影響其轉彎時的穩定性？", a: "重心越低、輪距越闊，汽車在傾側時重力作用線越不容易越過車輪支點，因此越穩定、越不易翻側。" },
+            { id: 17, topic: "[2.6.3]", q: "機械能守恆的先決條件是什麼？", a: "系統在運動過程中沒有受到非保守力（如摩擦力、空氣阻力）作功，即沒有能量損耗為熱能。" },
+            { id: 18, topic: "[2.6.3]", q: "擺錘由最高點擺動至最低點時，能量如何轉換？（忽略空氣阻力）", a: "重力勢能逐漸轉換為動能，而系統的總機械能（動能 + 重力勢能）保持不變。" },
+            { id: 19, topic: "[2.6.3]", q: "若斜面上存在摩擦力，物體下滑過程中的總機械能守恆嗎？為什麼？", a: "不守恆。因為滑動摩擦力作負功，部分機械能會轉化為內能（熱能）散失。" },
+            { id: 20, topic: "[2.3.1]", q: "在繪製隔離體圖（FBD）時，為何不能畫出「淨合力」或「加速度」的箭頭？", a: "因為隔離體圖的目的是展示「所有實際施於物體的外力」；淨合力只是這些外力向量相加的結果，並非額外存在的力。" }
+        ];
+
+        // =========================================================
+        // 2. STATE MANAGEMENT & LOCAL STORAGE
+        // =========================================================
+        const STORAGE_KEYS = {
+            THEME: 'holam_phy_theme',
+            BEST_SCORE: 'holam_phy_best_score',
+            MISTAKES: 'holam_phy_mistakes',
+            LQ_MASTERED: 'holam_phy_lq_mastered'
+        };
+
+        let state = {
+            currentView: 'lobby',
+            quizQuestions: [],
+            currentQIndex: 0,
+            userAnswers: {}, // { qId: { selectedIdx, isCorrect, optionObj } }
+            timerEnabled: false,
+            timerSeconds: 900,
+            timerInterval: null,
+            lqFilter: 'all',
+            lqMastered: JSON.parse(localStorage.getItem(STORAGE_KEYS.LQ_MASTERED) || '[]'),
+            mistakes: JSON.parse(localStorage.getItem(STORAGE_KEYS.MISTAKES) || '[]'),
+            bestScore: localStorage.getItem(STORAGE_KEYS.BEST_SCORE)
+        };
+
+        // =========================================================
+        // 3. INITIALIZATION & THEME
+        // =========================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initMiniLab();
+            updateLobbyBadges();
+            renderLqList();
+            renderMistakesList();
+            renderMath();
+        });
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').textContent = '☀️';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').textContent = '🌙';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function renderMath(element = document.body) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // =========================================================
+        // 4. VIEW NAVIGATION
+        // =========================================================
+        function switchView(viewName) {
+            state.currentView = viewName;
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+            document.getElementById(`view-${viewName}`).classList.add('active');
+
+            // Update Nav Button Active Styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-nav') === viewName;
+                if (isTarget) {
+                    btn.classList.add('bg-white', 'dark:bg-slate-700', 'text-indigo-600', 'dark:text-indigo-300', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+                } else {
+                    btn.classList.remove('bg-white', 'dark:bg-slate-700', 'text-indigo-600', 'dark:text-indigo-300', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-300');
+                }
+            });
+
+            if (viewName === 'quiz' && state.quizQuestions.length === 0) {
+                initQuizSession();
+            }
+            if (viewName === 'mistakes') {
+                renderMistakesList();
+            }
+            if (viewName === 'lobby') {
+                updateLobbyBadges();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderMath();
+        }
+
+        function updateLobbyBadges() {
+            const bestEl = document.getElementById('lobby-best-score');
+            if (state.bestScore !== null) {
+                bestEl.textContent = `最高紀錄：${state.bestScore} / 10 題`;
+            } else {
+                bestEl.textContent = `最高紀錄：尚未挑戰`;
+            }
+
+            const lqCount = state.lqMastered.length;
+            document.getElementById('lobby-lq-badge').textContent = `已掌握 ${lqCount} / 20 題`;
+            document.getElementById('lq-progress-pill').textContent = `已掌握：${lqCount} / 20 題`;
+
+            const mCount = state.mistakes.length;
+            document.getElementById('lobby-mistake-badge').textContent = `待重溫錯題：${mCount} 題`;
+            document.getElementById('nav-mistake-badge').textContent = mCount;
+            document.getElementById('nav-mistake-badge-mobile').textContent = mCount;
+        }
+
+        // =========================================================
+        // 5. INTERACTIVE PHYSICS MINI-LAB (HERO SVG)
+        // =========================================================
+        function initMiniLab() {
+            const slider = document.getElementById('incline-slider');
+            const updateLab = () => {
+                const deg = parseInt(slider.value, 10);
+                const rad = deg * Math.PI / 180;
+                const m = 2;
+                const g = 10;
+                const f = 4;
+
+                const mgSin = m * g * Math.sin(rad);
+                const rVal = m * g * Math.cos(rad);
+                const tVal = mgSin + f;
+
+                document.getElementById('slider-deg-val').textContent = `${deg}°`;
+                document.getElementById('lab-angle-label').textContent = `${deg}°`;
+                document.getElementById('readout-mgsin').textContent = `${mgSin.toFixed(1)} N`;
+                document.getElementById('readout-r').textContent = `${rVal.toFixed(1)} N`;
+                document.getElementById('readout-t').textContent = `${tVal.toFixed(1)} N`;
+
+                // Geometry update on SVG
+                const baseLeftX = 45;
+                const baseRightX = 305;
+                const baseY = 190;
+                const run = baseRightX - baseLeftX; // 260
+                const rise = Math.min(155, run * Math.tan(rad));
+                const topY = baseY - rise;
+
+                document.getElementById('lab-wedge').setAttribute('points', `${baseLeftX},${baseY} ${baseRightX},${baseY} ${baseRightX},${topY.toFixed(1)}`);
+
+                // Arc update
+                const arcR = 38;
+                const arcEndX = baseLeftX + arcR * Math.cos(rad);
+                const arcEndY = baseY - arcR * Math.sin(rad);
+                document.getElementById('lab-arc').setAttribute('d', `M ${baseLeftX + arcR} ${baseY} A ${arcR} ${arcR} 0 0 0 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`);
+
+                // Midpoint along hypotenuse for block
+                const midX = (baseLeftX + baseRightX) / 2;
+                const midY = (baseY + topY) / 2;
+                const actualAngleDeg = Math.atan2(rise, run) * 180 / Math.PI;
+
+                const blockGroup = document.getElementById('lab-block-group');
+                blockGroup.setAttribute('transform', `translate(${midX.toFixed(1)}, ${midY.toFixed(1)}) rotate(${-actualAngleDeg.toFixed(1)})`);
+
+                // Gravity arrow anchored to block center in world coords
+                const centerOffset = 13;
+                const blockCenterX = midX - centerOffset * Math.sin(actualAngleDeg * Math.PI / 180);
+                const blockCenterY = midY - centerOffset * Math.cos(actualAngleDeg * Math.PI / 180);
+                const vecW = document.getElementById('vec-w');
+                vecW.setAttribute('x1', blockCenterX.toFixed(1));
+                vecW.setAttribute('y1', blockCenterY.toFixed(1));
+                vecW.setAttribute('x2', blockCenterX.toFixed(1));
+                vecW.setAttribute('y2', (blockCenterY + 58).toFixed(1));
+                document.getElementById('lbl-w').setAttribute('x', (blockCenterX + 7).toFixed(1));
+                document.getElementById('lbl-w').setAttribute('y', (blockCenterY + 54).toFixed(1));
+
+                // Scale vector lengths subtly for visual feedback
+                const rLen = 26 + (rVal / 20) * 48;
+                document.getElementById('vec-r').setAttribute('y2', (-rLen).toFixed(1));
+                document.getElementById('lbl-r').setAttribute('y', (-rLen + 5).toFixed(1));
+
+                const tLen = 22 + (tVal / 24) * 58;
+                document.getElementById('vec-t').setAttribute('x2', tLen.toFixed(1));
+                document.getElementById('lbl-t').setAttribute('x', (tLen - 5).toFixed(1));
+            };
+
+            slider.addEventListener('input', updateLab);
+            updateLab();
+        }
+
+        // =========================================================
+        // 6. INTERACTIVE 10-QUESTION MC QUIZ ENGINE
+        // =========================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuizFromLobby() {
+            state.timerEnabled = document.getElementById('timer-mode-toggle').checked;
+            initQuizSession();
+            switchView('quiz');
+        }
+
+        function initQuizSession() {
+            // Prepare shuffled options per question
+            state.quizQuestions = MC_QUESTIONS.map(q => ({
+                ...q,
+                shuffledOptions: shuffleArray(q.options)
+            }));
+            state.currentQIndex = 0;
+            state.userAnswers = {};
+
+            document.getElementById('quiz-results-container').classList.add('hidden');
+            document.getElementById('quiz-question-container').classList.remove('hidden');
+
+            // Setup Timer
+            clearInterval(state.timerInterval);
+            const timerBox = document.getElementById('quiz-timer-box');
+            if (state.timerEnabled) {
+                state.timerSeconds = 15 * 60;
+                timerBox.classList.remove('hidden');
+                updateTimerDisplay();
+                state.timerInterval = setInterval(() => {
+                    state.timerSeconds--;
+                    updateTimerDisplay();
+                    if (state.timerSeconds <= 0) {
+                        clearInterval(state.timerInterval);
+                        showToast("⏱️ 時間到！系統已自動為你結算測驗成績。");
+                        finishQuiz();
+                    }
+                }, 1000);
+            } else {
+                timerBox.classList.add('hidden');
+            }
+
+            renderQuizPills();
+            renderCurrentQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(state.timerSeconds / 60);
+            const secs = state.timerSeconds % 60;
+            document.getElementById('quiz-timer-display').textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function renderQuizPills() {
+            const pillsContainer = document.getElementById('quiz-pills');
+            pillsContainer.innerHTML = state.quizQuestions.map((q, idx) => {
+                const ans = state.userAnswers[q.id];
+                const isCurrent = idx === state.currentQIndex;
+                let colorClass = "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+                
+                if (ans) {
+                    colorClass = ans.isCorrect
+                        ? "bg-emerald-500 text-white border-emerald-600"
+                        : "bg-rose-500 text-white border-rose-600";
+                }
+                if (isCurrent) {
+                    colorClass += " ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900 scale-105";
+                }
+
+                return `<button onclick="jumpToQuestion(${idx})" class="w-8 h-8 rounded-xl border font-mono text-xs font-bold transition cursor-pointer ${colorClass}">${idx + 1}</button>`;
+            }).join('');
+
+            const answeredCount = Object.keys(state.userAnswers).length;
+            const correctCount = Object.values(state.userAnswers).filter(a => a.isCorrect).length;
+            document.getElementById('quiz-live-score').textContent = correctCount;
+            document.getElementById('quiz-progress-bar').style.width = `${Math.max(10, (answeredCount / 10) * 100)}%`;
+        }
+
+        function jumpToQuestion(idx) {
+            state.currentQIndex = idx;
+            renderQuizPills();
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            const q = state.quizQuestions[state.currentQIndex];
+            const ans = state.userAnswers[q.id];
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('quiz-question-container');
+
+            const optionsHtml = q.shuffledOptions.map((opt, idx) => {
+                let btnStyle = "border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-indigo-400 dark:hover:border-indigo-500";
+                let badgeStyle = "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700";
+
+                if (ans) {
+                    if (opt.isCorrect) {
+                        btnStyle = "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100";
+                        badgeStyle = "bg-emerald-500 text-white border-emerald-500";
+                    } else if (ans.selectedIdx === idx && !opt.isCorrect) {
+                        btnStyle = "border-rose-500 bg-rose-50/90 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100";
+                        badgeStyle = "bg-rose-500 text-white border-rose-500";
+                    } else {
+                        btnStyle = "border-slate-200/60 dark:border-slate-800/60 opacity-60";
+                    }
+                }
+
+                return `
+                    <button onclick="selectOption(${idx})" ${ans ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ${btnStyle} ${ans ? 'cursor-default' : 'cursor-pointer'}">
+                        <span class="w-7 h-7 rounded-lg border flex-shrink-0 flex items-center justify-center font-mono text-xs font-bold mt-0.5 ${badgeStyle}">
+                            ${letters[idx]}
+                        </span>
+                        <span class="text-sm sm:text-base font-medium leading-relaxed">${opt.text}</span>
+                    </button>
+                `;
+            }).join('');
+
+            let feedbackHtml = '';
+            if (ans) {
+                const isRight = ans.isCorrect;
+                feedbackHtml = `
+                    <div class="mt-6 p-5 rounded-2xl border ${isRight ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800' : 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800'} space-y-2 animate-fadeIn">
+                        <div class="flex items-center gap-2 font-extrabold text-sm ${isRight ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+                            <span>${isRight ? '✅ 回答正確！' : '❌ 回答錯誤 · 已自動加入智能錯題本'}</span>
+                        </div>
+                        <p class="text-sm leading-relaxed ${isRight ? 'text-emerald-900 dark:text-emerald-100' : 'text-rose-900 dark:text-rose-100'}">
+                            ${ans.optionObj.feedback}
+                        </p>
+                    </div>
+                `;
+            }
+
+            const isLast = state.currentQIndex === state.quizQuestions.length - 1;
+            const allAnswered = Object.keys(state.userAnswers).length === state.quizQuestions.length;
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold">
+                            第 ${state.currentQIndex + 1} / 10 題
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">
+                            ${q.topicId} ${q.topicName}
+                        </span>
+                    </div>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed mb-6">
+                    ${q.topicId} ${q.question}
+                </h3>
+
+                <div class="space-y-3">
+                    ${optionsHtml}
+                </div>
+
+                ${feedbackHtml}
+
+                <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                    <button onclick="jumpToQuestion(${Math.max(0, state.currentQIndex - 1)})" ${state.currentQIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold disabled:opacity-40 cursor-pointer">
+                        ← 上一題
+                    </button>
+
+                    ${isLast || allAnswered ? `
+                        <button onclick="finishQuiz()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer">
+                            🏁 完成並檢視成績報告
+                        </button>
+                    ` : `
+                        <button onclick="jumpToQuestion(${Math.min(9, state.currentQIndex + 1)})" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+                            下一題 →
+                        </button>
+                    `}
+                </div>
+            `;
+
+            renderMath(container);
+        }
+
+        function selectOption(optIdx) {
+            const q = state.quizQuestions[state.currentQIndex];
+            if (state.userAnswers[q.id]) return;
+
+            const chosenOpt = q.shuffledOptions[optIdx];
+            state.userAnswers[q.id] = {
+                selectedIdx: optIdx,
+                isCorrect: chosenOpt.isCorrect,
+                optionObj: chosenOpt
+            };
+
+            // Log into Mistake Bank if wrong
+            if (!chosenOpt.isCorrect) {
+                const correctOpt = q.shuffledOptions.find(o => o.isCorrect);
+                const existingIdx = state.mistakes.findIndex(m => m.id === q.id);
+                const mistakeRecord = {
+                    id: q.id,
+                    topicId: q.topicId,
+                    topicName: q.topicName,
+                    question: q.question,
+                    wrongAnswer: chosenOpt.text,
+                    feedback: chosenOpt.feedback,
+                    correctAnswer: correctOpt.text,
+                    timestamp: new Date().toLocaleDateString('zh-HK')
+                };
+                if (existingIdx >= 0) {
+                    state.mistakes[existingIdx] = mistakeRecord;
+                } else {
+                    state.mistakes.unshift(mistakeRecord);
+                }
+                localStorage.setItem(STORAGE_KEYS.MISTAKES, JSON.stringify(state.mistakes));
+                updateLobbyBadges();
+            }
+
+            renderQuizPills();
+            renderCurrentQuestion();
+        }
+
+        function finishQuiz() {
+            clearInterval(state.timerInterval);
+            const total = state.quizQuestions.length;
+            const correctCount = Object.values(state.userAnswers).filter(a => a.isCorrect).length;
+            const pct = Math.round((correctCount / total) * 100);
+
+            // Update Best Score in localStorage
+            if (state.bestScore === null || correctCount > parseInt(state.bestScore, 10)) {
+                state.bestScore = correctCount;
+                localStorage.setItem(STORAGE_KEYS.BEST_SCORE, String(correctCount));
+            }
+            updateLobbyBadges();
+
+            let tierTitle = "繼續努力，基礎補底中 💪";
+            let tierColor = "text-amber-600 dark:text-amber-400";
+            if (pct >= 90) {
+                tierTitle = "DSE 5** 級別表現！勢不可擋 🏆";
+                tierColor = "text-emerald-600 dark:text-emerald-400";
+            } else if (pct >= 70) {
+                tierTitle = "表現穩健！距離頂尖只差一步 🌟";
+                tierColor = "text-indigo-600 dark:text-indigo-400";
+            }
+
+            // Topic breakdown
+            const topicSummaryHtml = state.quizQuestions.map((q, idx) => {
+                const ans = state.userAnswers[q.id];
+                const statusBadge = ans
+                    ? (ans.isCorrect
+                        ? '<span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">✓ 答對</span>'
+                        : '<span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold">✗ 答錯</span>')
+                    : '<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">— 未作答</span>';
+
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 text-xs">
+                        <span class="font-bold text-slate-700 dark:text-slate-300">第 ${idx + 1} 題 · ${q.topicId} ${q.topicName}</span>
+                        ${statusBadge}
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('quiz-question-container').classList.add('hidden');
+            const resultsEl = document.getElementById('quiz-results-container');
+            resultsEl.classList.remove('hidden');
+
+            resultsEl.innerHTML = `
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-indigo-100 dark:bg-indigo-950 text-4xl">
+                    🎯
+                </div>
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">測驗總結報告 · S4A-3 張浩霖</div>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold font-mono text-slate-900 dark:text-white mt-2">
+                        ${correctCount} <span class="text-2xl text-slate-400">/ 10</span> <span class="text-indigo-600 dark:text-indigo-400">(${pct}%)</span>
+                    </h2>
+                    <p class="text-base font-bold mt-2 ${tierColor}">${tierTitle}</p>
+                </div>
+
+                <div class="max-w-xl mx-auto text-left space-y-2 pt-2">
+                    <div class="text-xs font-extrabold text-slate-500 dark:text-slate-400 mb-2">各題表現一覽：</div>
+                    ${topicSummaryHtml}
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                    <button onclick="initQuizSession()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-md cursor-pointer">
+                        🔄 重新隨機洗牌再測一次
+                    </button>
+                    <button onclick="switchView('mistakes')" class="px-6 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/70 dark:hover:bg-rose-900/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold text-sm cursor-pointer">
+                        📕 前往智能錯題本 (${state.mistakes.length} 題)
+                    </button>
+                    <button onclick="switchView('lobby')" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm cursor-pointer">
+                        🏠 返回主大廳
+                    </button>
+                </div>
+            `;
+        }
+
+        // =========================================================
+        // 7. 20 SHORT-ANSWER LQ DRILL
+        // =========================================================
+        function setLqFilter(filter) {
+            state.lqFilter = filter;
+            document.querySelectorAll('.lq-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-lq-filter') === filter) {
+                    btn.classList.add('bg-indigo-600', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                }
+            });
+            renderLqList();
+        }
+
+        function toggleLqAnswer(id) {
+            const ansBox = document.getElementById(`lq-ans-${id}`);
+            ansBox.classList.toggle('hidden');
+            renderMath(ansBox);
+        }
+
+        function toggleLqMastered(id) {
+            const idx = state.lqMastered.indexOf(id);
+            if (idx >= 0) {
+                state.lqMastered.splice(idx, 1);
+                showToast("已取消「已掌握」標記");
+            } else {
+                state.lqMastered.push(id);
+                showToast("✅ 太好了！已標記為掌握");
+            }
+            localStorage.setItem(STORAGE_KEYS.LQ_MASTERED, JSON.stringify(state.lqMastered));
+            updateLobbyBadges();
+            renderLqList();
+        }
+
+        function renderLqList() {
+            const container = document.getElementById('lq-list-container');
+            const filtered = LQ_QUESTIONS.filter(item => {
+                const isMastered = state.lqMastered.includes(item.id);
+                if (state.lqFilter === 'mastered') return isMastered;
+                if (state.lqFilter === 'unmastered') return !isMastered;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center text-slate-500 dark:text-slate-400">
+                        目前此篩選分類下沒有題目。
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isMastered = state.lqMastered.includes(item.id);
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border ${isMastered ? 'border-emerald-300 dark:border-emerald-800/80' : 'border-slate-200 dark:border-slate-800'} p-5 sm:p-6 shadow-sm transition">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono text-xs font-bold text-slate-600 dark:text-slate-300">LQ #${item.id}</span>
+                                    <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">${item.topic}</span>
+                                    ${isMastered ? '<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">已掌握</span>' : ''}
+                                </div>
+                                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white pt-1">${item.q}</h4>
+                            </div>
+                        </div>
+
+                        <div id="lq-ans-${item.id}" class="hidden mt-4 p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/70 text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed">
+                            <strong>💡 參考答案：</strong> ${item.a}
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2.5">
+                            <button onclick="toggleLqAnswer(${item.id})" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
+                                👁️ 顯示參考答案
+                            </button>
+                            <button onclick="toggleLqMastered(${item.id})" class="px-3.5 py-1.5 rounded-xl ${isMastered ? 'bg-emerald-600 text-white' : 'bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'} text-xs font-bold transition cursor-pointer">
+                                ${isMastered ? '✅ 已標記為已掌握' : '✅ 標記為已掌握'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            renderMath(container);
+        }
+
+        // =========================================================
+        // 8. INTELLIGENT MISTAKE BANK
+        // =========================================================
+        function clearMistakes() {
+            if (state.mistakes.length === 0) {
+                showToast("錯題本目前已經是空的囉！");
+                return;
+            }
+            state.mistakes = [];
+            localStorage.setItem(STORAGE_KEYS.MISTAKES, JSON.stringify([]));
+            updateLobbyBadges();
+            renderMistakesList();
+            showToast("🗑️ 已清空所有已重溫錯題！");
+        }
+
+        function renderMistakesList() {
+            const container = document.getElementById('mistakes-list-container');
+            if (state.mistakes.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center space-y-3 shadow-sm">
+                        <div class="text-5xl">🎉</div>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">目前沒有待重溫的錯題！</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">你在 10 題測驗中答錯的題目會自動收錄於此，方便隨時重溫迷思解說。</p>
+                        <div class="pt-3">
+                            <button onclick="startQuizFromLobby()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                                前往挑戰 10 題測驗 →
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.mistakes.map(m => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-rose-200/80 dark:border-rose-900/60 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-mono text-xs font-bold">
+                            ${m.topicId} ${m.topicName}
+                        </span>
+                        <span class="text-[11px] font-mono text-slate-400">收錄日期：${m.timestamp}</span>
+                    </div>
+
+                    <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+                        ${m.topicId} ${m.question}
+                    </h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                        <div class="p-3.5 rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/70">
+                            <div class="text-xs font-bold text-rose-700 dark:text-rose-300 mb-1">❌ 你的錯誤選擇：</div>
+                            <div class="text-rose-950 dark:text-rose-100 font-medium">${m.wrongAnswer}</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/70">
+                            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1">✅ 正確答案：</div>
+                            <div class="text-emerald-950 dark:text-emerald-100 font-medium">${m.correctAnswer}</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
+                        <strong>💡 專屬迷思解說：</strong> ${m.feedback}
+                    </div>
+                </div>
+            `).join('');
+
+            renderMath(container);
+        }
+    </script>
 </body>
 </html>
