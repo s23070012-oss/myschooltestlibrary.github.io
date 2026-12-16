@@ -1,40 +1,4 @@
-  <!-- 密碼輸入畫面 -->
-  <div id="login-box">
-    <h2>🔒 請輸入溫習密碼</h2>
-    <input type="password" id="pwd-input" placeholder="請輸入密碼..." onkeypress="if(event.key==='Enter') checkPwd()">
-    <br>
-    <button onclick="checkPwd()">進入網站</button>
-    <p id="error-msg" style="color: red; display: none;">密碼錯誤，請再試一次！</p>
-  </div>
-
-  <!-- 溫習內容畫面（輸入正確密碼後才會顯示） -->
-  <div id="study-content">
-    <h1>📚 我的專屬溫習筆記</h1>
-    <div class="card" onclick="toggleAnswer(this)">
-      <div><strong>題目 1：</strong>二元一次方程的判別式（Δ）公式是什麼？</div>
-      <div class="answer">答案：Δ = b² - 4ac</div>
-    </div>
-  </div>
-
-  <script>
-    // 👇 在這裡修改你的專屬密碼
-    const MY_PASSWORD = "1234";
-
-    function checkPwd() {
-      const input = document.getElementById("pwd-input").value;
-      if (input === MY_PASSWORD) {
-        document.getElementById("login-box").style.display = "none";
-        document.getElementById("study-content").style.display = "block";
-      } else {
-        document.getElementById("error-msg").style.display = "block";
-      }
-    }
-
-    function toggleAnswer(card) {
-      const ans = card.querySelector('.answer');
-      ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
-    }
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-HK" class="light">
 <head>
     <meta charset="UTF-8">
